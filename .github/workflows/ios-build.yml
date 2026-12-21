@@ -1,4 +1,4 @@
-name: iOS package validation
+name: Build Violet IPA
 
 on:
   push:
@@ -11,16 +11,40 @@ on:
       - '.github/workflows/ios-build.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  build-ipa:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode.app
-      - name: Validate Swift package manifest
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build unsigned iOS app
         working-directory: ios/Violet
-        run: swift package dump-package
-      - name: Build for iOS Simulator
-        working-directory: ios/Violet
-        run: xcodebuild -scheme Violet -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+        run: |
+          xcodebuild \
+            -project Violet.xcodeproj \
+            -scheme Violet \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/VioletBuild" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package IPA
+        run: |
+          APP_PATH="$RUNNER_TEMP/VioletBuild/Build/Products/Release-iphoneos/Violet.app"
+          test -d "$APP_PATH"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/Violet.app"
+          cd "$RUNNER_TEMP/ipa"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/Violet-unsigned.ipa" Payload
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Violet-unsigned-IPA
+          path: Violet-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

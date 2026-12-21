@@ -2,17 +2,23 @@
 
 A Dopamine-inspired iOS environment interface and Windows companion.
 
-**Status:** Development scaffold with local iOS device identification and safe Windows file inspection. No exploit or payload execution is included. Procursus is not installed by this scaffold.
+**Status:** Development scaffold. The iOS app reads local device information and the Windows companion inspects file metadata. No exploit or payload execution is included. Procursus is not installed by this scaffold.
 
 ## Projects
-- `ios/Violet/` — SwiftUI app with dashboard, Terminal, Device and Settings tabs.
-- `ios/Violet/Sources/Violet/DeviceInfoProvider.swift` — local model, hardware identifier, iOS version and build detection.
+- `ios/Violet/Violet.xcodeproj` — native Xcode iOS app project.
+- `ios/Violet/Sources/Violet/` — SwiftUI interface and local device identification.
 - `ios/Violet/Bootstrap/` — guarded Procursus provider contract; not an installer.
 - `windows/VioletInjector/` — WPF companion and SHA-256 file metadata inspector.
-- `.github/workflows/` — Windows publish and iOS Simulator build validation.
+- `.github/workflows/ios-build.yml` — builds an unsigned IPA on GitHub Actions.
+- `.github/workflows/windows-build.yml` — Windows companion build.
 
-## Build
-Open `ios/Violet/Package.swift` in Xcode 16+ (iOS 17+). The iOS workflow validates the package and attempts an iOS Simulator build on GitHub Actions.
+## Get the IPA
+Every push affecting `ios/**` or the iOS workflow starts **Build Violet IPA**. When the run succeeds, open the run under the repository's Actions tab and download the `Violet-unsigned-IPA` artifact.
+
+The IPA is **unsigned**. It is a build artifact, not ready for direct installation. Re-sign it with your own Apple account using a supported sideloading tool such as SideStore or AltStore. No Apple signing certificate or private key is stored in this repository.
+
+## Build locally
+Open `ios/Violet/Violet.xcodeproj` in Xcode 16+ and select an iOS device destination. For a local unsigned build, use Release with code signing disabled.
 
 Build Windows with:
 ```powershell
