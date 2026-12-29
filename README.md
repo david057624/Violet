@@ -7,7 +7,7 @@ An iOS GUI-only preview of a purple, renamed Dopamine-style interface. Only one 
 ## Build and download
 1. Open the [Actions tab](https://github.com/david057624/Violet/actions/workflows/ios-build.yml).
 2. Open the newest successful **Build Violet IPA** run.
-3. Download **Violet-unsigned-IPA** and extract the IPA.
+3. Download **violet.ipa** directly (no extra ZIP to extract).
 
 The IPA requires ordinary Apple-authorized signing before installation. It is not pre-signed. The build uses the Xcode project at `ios/Violet/Violet.xcodeproj`. The existing Windows companion and other legacy documentation remain in the repository but are not included in the iOS app.
 
