@@ -1,30 +1,15 @@
 # Violet
 
-A Dopamine-inspired iOS environment interface and Windows companion.
+An iOS GUI-only preview of a purple, renamed Dopamine-style interface. Only one interface is included. The app uses the upstream MIT-licensed purple background, home-screen proportions and action-menu appearance, with a Violet wordmark and native SwiftUI settings and credits.
 
-**Status:** Development scaffold. The iOS app reads local device information and the Windows companion inspects file metadata. No exploit or payload execution is included. Procursus is not installed by this scaffold.
+**This is a standalone visual demonstration, not a jailbreak.** The Jailbreak button displays an explanatory message; restart and reboot rows are disabled. There are no exploit, payload, bootstrap, injection or privileged operations in this build.
 
-## Projects
-- `ios/Violet/Violet.xcodeproj` — native Xcode iOS app project.
-- `ios/Violet/Sources/Violet/` — SwiftUI interface and local device identification.
-- `ios/Violet/Bootstrap/` — guarded Procursus provider contract; not an installer.
-- `windows/VioletInjector/` — WPF companion and SHA-256 file metadata inspector.
-- `.github/workflows/ios-build.yml` — builds an unsigned IPA on GitHub Actions.
-- `.github/workflows/windows-build.yml` — Windows companion build.
+## Build and download
+1. Open the [Actions tab](https://github.com/david057624/Violet/actions/workflows/ios-build.yml).
+2. Open the newest successful **Build Violet IPA** run.
+3. Download **Violet-unsigned-IPA** and extract the IPA.
 
-## Get the IPA
-Every push affecting `ios/**` or the iOS workflow starts **Build Violet IPA**. When the run succeeds, open the run under the repository's Actions tab and download the `Violet-unsigned-IPA` artifact.
+The IPA requires ordinary Apple-authorized signing before installation. It is not pre-signed. The build uses the Xcode project at `ios/Violet/Violet.xcodeproj`. The existing Windows companion and other legacy documentation remain in the repository but are not included in the iOS app.
 
-The IPA is **unsigned**. It is a build artifact, not ready for direct installation. Re-sign it with your own Apple account using a supported sideloading tool such as SideStore or AltStore. No Apple signing certificate or private key is stored in this repository.
-
-## Build locally
-Open `ios/Violet/Violet.xcodeproj` in Xcode 16+ and select an iOS device destination. For a local unsigned build, use Release with code signing disabled.
-
-Build Windows with:
-```powershell
-dotnet publish windows/VioletInjector/VioletInjector.csproj -c Release -r win-x64 --self-contained true
-```
-
-The Windows companion does not yet detect connected iPhones. USB support is a separate integration task.
-
-Credits: Violet project and interface by David. Attribute exploit/bootstrap authors only after verifying their release.
+## Credits and licence
+Visual reference and purple background: [Dopamine](https://github.com/opa334/Dopamine), Lars Fröder (opa334), tomt000 and contributors. See `LICENSE-Dopamine.md` for the upstream MIT licence. Violet is an independent interface preview and is not an official Dopamine release.
