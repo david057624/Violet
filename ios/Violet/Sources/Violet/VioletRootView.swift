@@ -206,7 +206,7 @@ private struct VioletCreditsView: View {
         NavigationStack {
             List {
                 Section("Violet") {
-                    LabeledContent("Project", value: "David")
+                    LabeledContent("Project", value: "david057624")
                     LabeledContent("Build", value: "GUI preview")
                 }
                 Section("Original interface") {
