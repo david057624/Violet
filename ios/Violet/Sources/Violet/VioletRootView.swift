@@ -206,7 +206,15 @@ private struct VioletCreditsView: View {
         NavigationStack {
             List {
                 Section("Violet") {
-                    LabeledContent("Project", value: "david057624")
+                    Link(destination: URL(string: "https://github.com/david057624")!) {
+                        HStack {
+                            Text("david057624")
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.footnote.weight(.semibold))
+                        }
+                    }
+                    .accessibilityLabel("david057624 on GitHub")
                     LabeledContent("Build", value: "GUI preview")
                 }
                 Section("Original interface") {
