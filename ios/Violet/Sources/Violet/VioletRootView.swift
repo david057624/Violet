@@ -217,6 +217,13 @@ private struct VioletCreditsView: View {
                     .accessibilityLabel("david057624 on GitHub")
                     LabeledContent("Build", value: "GUI preview")
                 }
+                Section("Project credits") {
+                    LabeledContent("Kernel R/W", value: "Terminus — Revealer Team")
+                    LabeledContent("UI", value: "Dopamine — opa334")
+                    Text("Terminus is credited as an external project; kernel R/W is not included in this GUI preview.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
                 Section("Original interface") {
                     Text("Dopamine — Lars Fröder (opa334), tomt000 and contributors")
                     Text("Purple theme and visual layout adapted from the MIT-licensed project.")
